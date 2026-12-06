@@ -1,0 +1,34 @@
+// Name: Alisha Bilal
+// Department: Artificial Intelligence
+
+#include <iostream>
+using namespace std;
+
+int slots = 10; // Global variable: occupied slots.
+
+void issueTicket() {
+    int slots = 3;          // Local variable hides the global variable.
+    static int tickets = 0; // Keeps its value between function calls.
+
+    tickets++;
+    slots++;
+
+    cout << "local " << slots << ", global " << ::slots
+         << ", ticket " << tickets << endl;
+}
+
+int main() {
+    issueTicket();
+    issueTicket();
+
+    slots += 5;
+    cout << "main " << slots << endl;
+
+    return 0;
+}
+
+// Explanation:
+// Name hiding occurs when a local variable has the same name as a global variable.
+// Inside issueTicket(), the local variable slots hides the global variable slots.
+// The scope-resolution operator ::slots accesses the global variable.
+// The static variable tickets keeps its previous value, so it is not reset on the second call.

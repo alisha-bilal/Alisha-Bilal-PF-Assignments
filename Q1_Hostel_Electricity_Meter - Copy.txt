@@ -1,0 +1,46 @@
+// Name: Alisha Bilal
+// Department: Artificial Intelligence
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    int days = 0, aboveTen = 0;
+    double units, total = 0.0, highest = 0.0;
+
+    cout << "Enter units (-1 to stop): ";
+    cin >> units;
+
+    while (units != -1) {
+        if (units < 0) {
+            cout << "Invalid reading. Enter a non-negative value.\n";
+        } else {
+            if (days == 0 || units > highest) {
+                highest = units;
+            }
+            total += units;
+            days++;
+
+            if (units > 10) {
+                aboveTen++;
+            }
+        }
+
+        cout << "Enter units (-1 to stop): ";
+        cin >> units;
+    }
+
+    if (days == 0) {
+        cout << "No readings entered\n";
+    } else {
+        cout << fixed << setprecision(2);
+        cout << "Days recorded: " << days << '\n';
+        cout << "Total units: " << total << '\n';
+        cout << "Average per day: " << total / days << '\n';
+        cout << "Highest reading: " << highest << '\n';
+        cout << "Days above 10 units: " << aboveTen << '\n';
+    }
+
+    return 0;
+}
